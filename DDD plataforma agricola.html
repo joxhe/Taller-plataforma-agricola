@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Agrícola - Arquitectura de Microservicios</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+            header { position: fixed; top: 0; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: #fff;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 4px solid #2c5f2d;
+        }
+        
+        .cover h1 {
+            font-size: 2.5em;
+            color: #2c5f2d;
+            margin-bottom: 20px;
+        }
+        
+        .cover .subtitle {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .cover .metadata {
+            margin-top: 60px;
+            font-size: 0.95em;
+            color: #555;
+        }
+        
+        h2 {
+            color: #2c5f2d;
+            border-bottom: 2px solid #97c05c;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #3d7c3f;
+            margin-top: 25px;
+            font-size: 1.3em;
+        }
+        
+        h4 {
+            color: #4a8f4c;
+            margin-top: 18px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .highlight-box {
+            background: #f5f9f5;
+            border-left: 4px solid #2c5f2d;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        
+        .card {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .card h4 {
+            margin-top: 0;
+            color: #2c5f2d;
+        }
+        
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        
+        th {
+            background: #2c5f2d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <h1>Plataforma Agrícola Digital</h1>
+        <div class="subtitle">Arquitectura basada en Microservicios y Domain-Driven Design</div>
+        <div style="margin: 40px 0;">
+            <svg width="120" height="120" viewBox="0 0 120 120" style="fill: #2c5f2d;">
+                <path d="M60 10 L70 40 L100 40 L75 60 L85 90 L60 70 L35 90 L45 60 L20 40 L50 40 Z"/>
+                <circle cx="60" cy="95" r="15" fill="#97c05c"/>
+            </svg>
+        </div>
+        <div class="metadata">
+            <p><strong>Documento Técnico</strong></p>
+            <p>Noviembre 2025</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>I. Resumen Ejecutivo</h2>
+        <div class="highlight-box">
+            <p><strong>Visión del Proyecto:</strong> Desarrollo de una plataforma digital integral que conecta pequeños y medianos productores agrícolas con compradores y distribuidores mediante una arquitectura distribuida de microservicios.</p>
+        </div>
+        
+        <h3>Objetivos Principales</h3>
+        <ul>
+            <li><strong>Democratizar el acceso al mercado:</strong> Facilitar la conexión directa entre productores y compradores, eliminando intermediarios innecesarios.</li>
+            <li><strong>Garantizar trazabilidad completa:</strong> Desde la producción hasta la entrega final del producto.</li>
+            <li><strong>Asegurar escalabilidad:</strong> Arquitectura preparada para crecer según la demanda del mercado.</li>
+            <li><strong>Implementar seguridad robusta:</strong> Protección de datos sensibles y transacciones comerciales.</li>
+        </ul>
+
+        <h3>Enfoque Técnico</h3>
+        <p>La solución se fundamenta en dos pilares metodológicos:</p>
+        <ul>
+            <li><strong>Domain-Driven Design (DDD):</strong> Modelado del dominio de negocio agrícola con sus complejidades específicas.</li>
+            <li><strong>Arquitectura de Microservicios:</strong> Servicios independientes, escalables y resilientes.</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>II. Subdominios y Bounded Contexts</h2>
+        <p>El dominio agrícola se ha descompuesto en seis bounded contexts claramente diferenciados:</p>
+
+        <div class="two-column">
+            <div class="card">
+                <h4>1. Gestión de Productores</h4>
+                <p><strong>Responsabilidad:</strong> Registro y gestión de productores y sus fincas.</p>
+                <p><strong>Entidades clave:</strong> Productor, Finca, Certificación</p>
+            </div>
+
+            <div class="card">
+                <h4>2. Inventario Agrícola</h4>
+                <p><strong>Responsabilidad:</strong> Control de productos y stocks disponibles.</p>
+                <p><strong>Entidades clave:</strong> Producto, Stock, Disponibilidad</p>
+            </div>
+
+            <div class="card">
+                <h4>3. Contratos y Pedidos</h4>
+                <p><strong>Responsabilidad:</strong> Gestión de acuerdos comerciales y órdenes.</p>
+                <p><strong>Entidades clave:</strong> Contrato, Pedido, Términos</p>
+            </div>
+
+            <div class="card">
+                <h4>4. Logística y Transporte</h4>
+                <p><strong>Responsabilidad:</strong> Coordinación de entregas y rutas.</p>
+                <p><strong>Entidades clave:</strong> Envío, Ruta, Transportista</p>
+            </div>
+
+            <div class="card">
+                <h4>5. Pagos y Certificaciones</h4>
+                <p><strong>Responsabilidad:</strong> Procesamiento financiero y validación documental.</p>
+                <p><strong>Entidades clave:</strong> Pago, Certificado, Factura</p>
+            </div>
+
+            <div class="card">
+                <h4>6. Portal de Compradores</h4>
+                <p><strong>Responsabilidad:</strong> Interfaz para búsqueda y negociación.</p>
+                <p><strong>Entidades clave:</strong> Comprador, Búsqueda, Oferta</p>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <p><strong>Principio de Autonomía:</strong> Cada bounded context mantiene su propio modelo de datos y lógica de negocio, comunicándose con otros contextos únicamente mediante eventos o APIs bien definidas.</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>III. Modelo del Dominio</h2>
+
+        <h3>3.1 Entidades y Agregados</h3>
+        
+        <h4>Agregado Principal: Contrato</h4>
+        <div class="card">
+            <p><strong>Entidad Raíz:</strong> Contrato</p>
+            <p><strong>Entidades Relacionadas:</strong> Pedido, LineaPedido, Condiciones</p>
+            <p><strong>Invariantes:</strong></p>
+            <ul>
+                <li>Un contrato solo puede activarse si hay stock disponible</li>
+                <li>Los términos de pago deben estar definidos antes de la activación</li>
+                <li>La suma de pedidos no puede exceder el monto del contrato</li>
+            </ul>
+        </div>
+
+        <h4>Otras Entidades Principales</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Entidad</th>
+                    <th>Atributos Clave</th>
+                    <th>Comportamiento Principal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Productor</strong></td>
+                    <td>ID, Nombre, Contacto, Certificaciones</td>
+                    <td>Registrar fincas, actualizar certificaciones</td>
+                </tr>
+                <tr>
+                    <td><strong>Finca</strong></td>
+                    <td>Ubicación, Extensión, TipoSuelo</td>
+                    <td>Asociar productos, validar capacidad</td>
+                </tr>
+                <tr>
+                    <td><strong>Producto</strong></td>
+                    <td>Tipo, Variedad, Calidad, Cantidad</td>
+                    <td>Actualizar stock, reservar cantidad</td>
+                </tr>
+                <tr>
+                    <td><strong>Envío</strong></td>
+                    <td>Origen, Destino, Estado, Transportista</td>
+                    <td>Iniciar entrega, actualizar seguimiento</td>
+                </tr>
+                <tr>
+                    <td><strong>Pago</strong></td>
+                    <td>Monto, Método, Estado, Referencias</td>
+                    <td>Procesar, confirmar, reembolsar</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.2 Value Objects</h3>
+        <ul>
+            <li><strong>Dirección/Coordenadas:</strong> Inmutable, contiene calle, ciudad, país, lat/long</li>
+            <li><strong>Certificación:</strong> Tipo, emisor, fecha validez, número de serie</li>
+            <li><strong>PrecioMoneda:</strong> Cantidad, moneda, fecha de referencia</li>
+            <li><strong>Calidad:</strong> Grado, estándares cumplidos, inspección</li>
+        </ul>
+
+        <h3>3.3 Servicios de Dominio</h3>
+        
+        <div class="card">
+            <h4>ServicioNegociacion</h4>
+            <p>Coordina la creación de contratos entre productores y compradores, validando disponibilidad, precios y condiciones.</p>
+        </div>
+
+        <div class="card">
+            <h4>ServicioAsignacionTransporte</h4>
+            <p>Selecciona el transportista óptimo considerando disponibilidad, capacidad, rutas y costos.</p>
+        </div>
+
+        <div class="card">
+            <h4>ServicioValidacionCertificado</h4>
+            <p>Verifica autenticidad y vigencia de certificaciones orgánicas, fitosanitarias y de calidad.</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>IV. Arquitectura de Microservicios</h2>
+
+        <h3>4.1 Servicios Principales</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Responsabilidad</th>
+                    <th>Tecnología Sugerida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>gestion-productores</code></td>
+                    <td>CRUD de productores, fincas y certificaciones</td>
+                    <td>Node.js / Express + PostgreSQL</td>
+                </tr>
+                <tr>
+                    <td><code>inventario</code></td>
+                    <td>Gestión de productos y control de stock</td>
+                    <td>Java / Spring Boot + PostgreSQL</td>
+                </tr>
+                <tr>
+                    <td><code>contratos</code></td>
+                    <td>Creación y gestión de contratos y pedidos</td>
+                    <td>Python / FastAPI + PostgreSQL</td>
+                </tr>
+                <tr>
+                    <td><code>logistica</code></td>
+                    <td>Coordinación de envíos y transportistas</td>
+                    <td>Go + MongoDB</td>
+                </tr>
+                <tr>
+                    <td><code>pagos-certif</code></td>
+                    <td>Procesamiento de pagos y certificaciones</td>
+                    <td>Node.js / NestJS + PostgreSQL</td>
+                </tr>
+                <tr>
+                    <td><code>api-gateway</code></td>
+                    <td>Punto de entrada único, enrutamiento, autenticación</td>
+                    <td>Kong / NGINX + Lua</td>
+                </tr>
+                <tr>
+                    <td><code>orquestacion-sagas</code></td>
+                    <td>Coordinación de transacciones distribuidas</td>
+                    <td>Node.js + Redis</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4.2 Infraestructura de Soporte</h3>
+
+        <div class="two-column">
+            <div class="card">
+                <h4>Message Broker</h4>
+                <p><strong>Opciones:</strong> Apache Kafka o RabbitMQ</p>
+                <p><strong>Uso:</strong> Comunicación asíncrona entre servicios mediante eventos</p>
+            </div>
+
+            <div class="card">
+                <h4>Autenticación</h4>
+                <p><strong>Protocolo:</strong> OAuth 2.0 + OpenID Connect</p>
+                <p><strong>Proveedor:</strong> Keycloak o Auth0</p>
+            </div>
+
+            <div class="card">
+                <h4>Caché Distribuido</h4>
+                <p><strong>Tecnología:</strong> Redis</p>
+                <p><strong>Uso:</strong> Sesiones, catálogos, datos frecuentes</p>
+            </div>
+
+            <div class="card">
+                <h4>Almacenamiento</h4>
+                <p><strong>Base de datos:</strong> PostgreSQL, MongoDB</p>
+                <p><strong>Archivos:</strong> AWS S3 / MinIO</p>
+            </div>
+        </div>
+
+        <h3>4.3 Patrones de Comunicación</h3>
+        <ul>
+            <li><strong>Síncrona:</strong> REST APIs para operaciones de lectura y comandos simples</li>
+            <li><strong>Asíncrona:</strong> Eventos de dominio para notificaciones y procesos complejos</li>
+            <li><strong>Request-Response:</strong> Para consultas que requieren respuesta inmediata</li>
+            <li><strong>Publish-Subscribe:</strong> Para notificaciones a múltiples servicios</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>V. APIs y Eventos de Dominio</h2>
+
+        <h3>5.1 Endpoints REST (Ejemplos)</h3>
+
+        <h4>Gestión de Productores</h4>
+        <ul>
+            <li><code>POST /api/v1/productores</code> - Registrar nuevo productor</li>
+            <li><code>GET /api/v1/productores/{id}</code> - Obtener datos del productor</li>
+            <li><code>POST /api/v1/productores/{id}/fincas</code> - Registrar finca</li>
+            <li><code>PUT /api/v1/productores/{id}/certificaciones</code> - Actualizar certificaciones</li>
+        </ul>
+
+        <h4>Inventario</h4>
+        <ul>
+            <li><code>POST /api/v1/productos</code> - Registrar producto</li>
+            <li><code>GET /api/v1/productos/disponibles</code> - Listar productos disponibles</li>
+            <li><code>POST /api/v1/productos/{id}/reservar</code> - Reservar stock</li>
+            <li><code>PUT /api/v1/productos/{id}/stock</code> - Actualizar inventario</li>
+        </ul>
+
+        <h4>Contratos</h4>
+        <ul>
+            <li><code>POST /api/v1/contratos</code> - Crear contrato</li>
+            <li><code>PUT /api/v1/contratos/{id}/activar</code> - Activar contrato</li>
+            <li><code>POST /api/v1/contratos/{id}/pedidos</code> - Crear pedido</li>
+            <li><code>GET /api/v1/contratos/{id}/estado</code> - Consultar estado</li>
+        </ul>
+
+        <h3>5.2 Eventos de Dominio</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Evento</th>
+                    <th>Emisor</th>
+                    <th>Consumidores</th>
+                    <th>Payload</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>ProductorRegistrado</code></td>
+                    <td>gestion-productores</td>
+                    <td>inventario, portal-compradores</td>
+                    <td>productorId, nombre, ubicación</td>
+                </tr>
+                <tr>
+                    <td><code>StockReservado</code></td>
+                    <td>inventario</td>
+                    <td>contratos, notificaciones</td>
+                    <td>productoId, cantidad, reservaId</td>
+                </tr>
+                <tr>
+                    <td><code>PedidoCreado</code></td>
+                    <td>contratos</td>
+                    <td>inventario, logistica, pagos</td>
+                    <td>pedidoId, items, comprador</td>
+                </tr>
+                <tr>
+                    <td><code>TransporteAsignado</code></td>
+                    <td>logistica</td>
+                    <td>contratos, notificaciones</td>
+                    <td>envioId, transportista, ruta</td>
+                </tr>
+                <tr>
+                    <td><code>PagoConfirmado</code></td>
+                    <td>pagos-certif</td>
+                    <td>contratos, notificaciones</td>
+                    <td>pagoId, monto, contratoId</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5.3 Flujo de Eventos - Creación de Pedido</h3>
+        <div class="highlight-box">
+            <ol>
+                <li><strong>PedidoCreado</strong> → Emitido por servicio de contratos</li>
+                <li><strong>Inventario</strong> consume evento → Reserva stock → Emite <strong>StockReservado</strong></li>
+                <li><strong>Logística</strong> consume PedidoCreado → Asigna transporte → Emite <strong>TransporteAsignado</strong></li>
+                <li><strong>Pagos</strong> consume PedidoCreado → Inicia cobro → Emite <strong>PagoConfirmado</strong></li>
+                <li><strong>Contratos</strong> consume todos los eventos → Actualiza estado del pedido</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>VI. Persistencia y Gestión de Datos</h2>
+
+        <h3>6.1 Base de Datos por Servicio</h3>
+        <p>Cada microservicio mantiene su propia base de datos, siguiendo el principio de independencia de datos.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Tipo de BD</th>
+                    <th>Justificación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>gestion-productores</td>
+                    <td>PostgreSQL</td>
+                    <td>Datos estructurados, relaciones claras</td>
+                </tr>
+                <tr>
+                    <td>inventario</td>
+                    <td>PostgreSQL</td>
+                    <td>Transacciones ACID críticas para stock</td>
+                </tr>
+                <tr>
+                    <td>contratos</td>
+                    <td>PostgreSQL</td>
+                    <td>Integridad referencial, auditoría</td>
+                </tr>
+                <tr>
+                    <td>logistica</td>
+                    <td>MongoDB</td>
+                    <td>Datos geoespaciales, flexibilidad</td>
+                </tr>
+                <tr>
+                    <td>pagos-certif</td>
+                    <td>PostgreSQL</td>
+                    <td>Consistencia financiera, compliance</td>
+                </tr>
+                <tr>
+                    <td>Caché</td>
+                    <td>Redis</td>
+                    <td>Alto rendimiento, datos temporales</td>
+                </tr>
+                <tr>
+                    <td>Archivos</td>
+                    <td>S3/MinIO</td>
+                    <td>Certificados, imágenes, documentos</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>6.2 Estrategias de Consistencia</h3>
+        <ul>
+            <li><strong>Consistencia Eventual:</strong> Para eventos de notificación y sincronización no crítica</li>
+            <li><strong>Sagas:</strong> Para transacciones distribuidas que requieren coordinación</li>
+            <li><strong>Event Sourcing:</strong> Para auditoría completa en pagos y contratos</li>
+            <li><strong>CQRS:</strong> Separación de lecturas y escrituras en inventario</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>VII. Resiliencia y Tolerancia a Fallos</h2>
+
+        <h3>7.1 Patrones de Resiliencia</h3>
+
+        <div class="card">
+            <h4>Circuit Breaker</h4>
+            <p>Previene cascadas de fallos al detectar servicios no disponibles y aislarlos temporalmente.</p>
+            <p><strong>Implementación:</strong> Hystrix, Resilience4j, Polly</p>
+            <p><strong>Estados:</strong> Cerrado (normal) → Abierto (fallo) → Semi-abierto (prueba)</p>
+        </div>
+
+        <div class="card">
+            <h4>Retries con Backoff Exponencial</h4>
+            <p>Reintento automático de operaciones fallidas con espera incremental entre intentos.</p>
+            <p><strong>Configuración:</strong> 3 intentos, backoff: 1s, 2s, 4s</p>
+        </div>
+
+        <div class="card">
+            <h4>Sagas Distribuidas</h4>
+            <p>Coordinación de transacciones de larga duración con compensaciones en caso de fallo.</p>
+            <p><strong>Tipos:</strong> Coreografía (eventos) y Orquestación (coordinador central)</p>
+        </div>
+
+        <div class="card">
+            <h4>Idempotencia</h4>
+            <p>Garantiza que operaciones repetidas produzcan el mismo resultado.</p>
+            <p><strong>Implementación:</strong> IDs únicos de operación, detección de duplicados</p>
+        </div>
+
+        <h3>7.2 Ejemplo de Saga: Creación de Pedido</h3>
+        <div class="highlight-box">
+            <p><strong>Flujo Normal:</strong></p>
+            <ol>
+                <li>Crear pedido → OK</li>
+                <li>Reservar stock → OK</li>
+                <li>Procesar pago → OK</li>
+                <li>Asignar transporte → OK</li>
+            </ol>
+            
+            <p><strong>Flujo con Fallo (pago rechazado):</strong></p>
+            <ol>
+                <li>Crear pedido → OK</li>
+                <li>Reservar stock → OK</li>
+                <li>Procesar pago → FALLO</li>
+                <li><strong>Compensación:</strong> Liberar stock reservado</li>
+                <li><strong>Compensación:</strong> Cancelar pedido</li>
+            </ol>
+        </div>
+
+        <h3>7.3 Timeouts y Límites</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Operación</th>
+                    <th>Timeout</th>
+                    <th>Rate Limit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Consulta de inventario</td>
+                    <td>2 segundos</td>
+                    <td>1000 req/min</td>
+                </tr>
+                <tr>
+                    <td>Creación de contrato</td>
+                    <td>5 segundos</td>
+                    <td>100 req/min</td>
+                </tr>
+                <tr>
+                    <td>Procesamiento de pago</td>
+                    <td>30 segundos</td>
+                    <td>50 req/min</td>
+                </tr>
+                <tr>
+                    <td>Asignación de transporte</td>
+                    <td>10 segundos</td>
+                    <td>200 req/min</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>VIII. Observabilidad y Monitoreo</h2>
+
+        <h3>8.1 Stack de Observabilidad</h3>
+
+        <div class="two-column">
+            <div class="card">
+                <h4>Métricas</h4>
+                <p><strong>Herramienta:</strong> Prometheus + Grafana</p>
+                <p><strong>Métricas clave:</strong></p>
+                <ul>
+                    <li>Latencia de requests (p50, p95, p99)</li>
+                    <li>Tasa de errores (4xx, 5xx)</li>
+                    <li>Throughput (requests/segundo)</li>
+                    <li>Uso de recursos (CPU, memoria)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Logs Centralizados</h4>
+                <p><strong>Herramienta:</strong> ELK Stack / OpenSearch</p>
+                <p><strong>Componentes:</strong></p>
+                <ul>
+                    <li>Elasticsearch: Almacenamiento</li>
+                    <li>Logstash: Procesamiento</li>
+                    <li>Kibana: Visualización</li>
+                    <li>Filebeat: Recolección</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>Trazas Distribuidas</h4>
+                <p><strong>Herramienta:</strong> OpenTelemetry + Jaeger</p>
+                <p><strong>Beneficios:</strong></p>
+                <ul>
+                    <li>Seguimiento de requests entre servicios</li>
